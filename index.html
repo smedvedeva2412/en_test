@@ -65,6 +65,13 @@ input:focus{outline:none;border-color:var(--accent)}
 .tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.ok{background:var(--ok-bg);color:var(--ok)}
 .offer{border:2px solid var(--accent);background:var(--accent-bg);border-radius:var(--r);padding:20px;text-align:center;margin:18px 0}
 .offer .pct{font:700 54px/1 'Playfair Display',serif;color:var(--accent)}
+.ch-lab{margin:12px 0 8px;font-weight:700}
+.chans{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch span{display:inline-block;padding:9px 16px;border:2px solid var(--accent);border-radius:999px;font-weight:700;cursor:pointer;background:#fff}
+.ch input:checked + span{background:var(--accent);color:#fff}
+.ch input:focus-visible + span{outline:3px solid #000;outline-offset:2px}
+.offer[hidden],#offerDone[hidden]{display:none}
 .offer .cd{font:800 26px Manrope,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0}
 .code{display:inline-block;border:2px dashed var(--accent);border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:.1em;margin:6px 0 12px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
@@ -155,10 +162,24 @@ input:focus{outline:none;border-color:var(--accent)}
       <p>Рішення потрібно ухвалити прямо зараз: знижка діє, якщо ви запишетесь протягом</p>
       <div class="cd" id="offerCd">30:00</div>
       <div>Промокод: <span class="code" id="promoCode"></span></div>
-      <a class="btn gold" id="ctaBtn" href="#" target="_blank" rel="noopener">Записатися на навчання зі знижкою 10%</a>
-      <p class="note" id="offerNote">Під час запису назвіть промокод і своє прізвище — знижку 10% застосуємо вручну. Рівень групи підберемо за результатом тесту.</p>
+      <div id="offerAsk">
+        <p class="ch-lab">Як вам зручніше, щоб з вами зв’язалися?</p>
+        <div class="chans" id="chans" role="radiogroup" aria-label="Спосіб зв’язку">
+          <label class="ch"><input type="radio" name="chan" value="Дзвінок" checked><span>Дзвінок</span></label>
+          <label class="ch"><input type="radio" name="chan" value="Viber"><span>Viber</span></label>
+          <label class="ch"><input type="radio" name="chan" value="Telegram"><span>Telegram</span></label>
+          <label class="ch"><input type="radio" name="chan" value="WhatsApp"><span>WhatsApp</span></label>
+        </div>
+        <button type="button" class="btn gold" id="ctaBtn">Так, хочу знижку 10% — зв’яжіться зі мною</button>
+        <p class="note" id="offerNote">Ми вже маємо ваші контакти — нічого вводити не потрібно. Адміністратор зв’яжеться з вами протягом робочого дня, закріпить знижку 10% і підбере групу за результатом тесту.</p>
+      </div>
+      <div id="offerDone" hidden>
+        <h3>Дякуємо! Заявку отримано ✓</h3>
+        <p id="offerDoneTxt">Адміністратор зв’яжеться з вами протягом робочого дня. Знижка 10% закріплена за вами.</p>
+      </div>
+      <p class="note"><a id="siteLink" href="#" target="_blank" rel="noopener">Дізнатися більше про курси на сайті школи →</a></p>
     </div>
-    <p class="note">Тест орієнтовний. Точний рівень визначає викладач на безкоштовній діагностиці — запишіться на неї за кнопкою вище.</p>
+    <p class="note">Тест орієнтовний. Точний рівень визначає викладач на безкоштовній діагностиці — адміністратор запропонує її під час зв’язку.</p>
   </section>
 </div>
 
@@ -172,7 +193,7 @@ const CONFIG = {
   // Збір заявок у Google Форму (див. інструкцію). Поки action порожній — заявки зберігаються лише в браузері.
   form: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLScdYvqRwDQd7WfE4UK0Lf4UtRKPJZbPmNJaiVzzUsQEU1EUEA/formResponse',            // https://docs.google.com/forms/d/e/ФОРМА_ID/formResponse
-    fields: { name:'entry.1174766065', phone:'entry.195159076', email:'entry.769154143', level:'entry.79632215', weak:'entry.1152957280', score:'entry.1979089984', errors:'entry.1419649316', utm:'entry.83005196', time:'entry.439212869' } // entry.XXXXXXXXX
+    fields: { name:'entry.1174766065', phone:'entry.195159076', email:'entry.769154143', level:'entry.79632215', weak:'entry.1152957280', score:'entry.1979089984', errors:'entry.1419649316', utm:'entry.83005196', time:'entry.439212869', request:'entry.943703147' } // entry.XXXXXXXXX
   }
 };
 
@@ -302,16 +323,26 @@ function compute(){
 
 /* ===== ЗАЯВКА ===== */
 function utmString(){ try { return location.search.replace(/^\?/,''); } catch(e){ return ''; } }
-function sendLead(lead){
-  const R = S.R;
-  const errs = R.mistakes.map(m => (m.i+1)+'. '+m.q.t+': '+(m.chosen||'—')+' → '+m.q.o[0]).join(' | ');
-  const payload = {name:lead.name, phone:lead.phone, email:lead.email, level:R.level+(R.plus?' (+'+R.plus+')':''), score:R.total+'/'+N, weak:R.weak.join(', '), errors:errs, utm:utmString(), time:new Date().toISOString()};
+function postToForm(payload){
   try { const k='chk_leads'; const arr=JSON.parse(localStorage.getItem(k)||'[]'); arr.push(payload); localStorage.setItem(k, JSON.stringify(arr)); } catch(e){}
   const f = CONFIG.form;
   if (!f.action) return;
   const body = new URLSearchParams();
-  Object.keys(f.fields).forEach(k => { if (f.fields[k]) body.append(f.fields[k], payload[k]); });
+  Object.keys(f.fields).forEach(k => { if (f.fields[k] && payload[k] !== undefined) body.append(f.fields[k], payload[k]); });
   try { fetch(f.action, {method:'POST', mode:'no-cors', body}).catch(()=>{}); } catch(e){}
+}
+function sendLead(lead){
+  const R = S.R;
+  const errs = R.mistakes.map(m => (m.i+1)+'. '+m.q.t+': '+(m.chosen||'—')+' → '+m.q.o[0]).join(' | ');
+  const payload = {name:lead.name, phone:lead.phone, email:lead.email, level:R.level+(R.plus?' ('+'+'+R.plus+')':''), score:R.total+'/'+N, weak:R.weak.join(', '), errors:errs, utm:utmString(), time:new Date().toISOString(), request:'Тест пройдено'};
+  S.payload = payload;
+  postToForm(payload);
+}
+function sendDiscountRequest(channel){
+  if (!S.payload) return;
+  const expired = Date.now() >= S.offerEnd;
+  const p = Object.assign({}, S.payload, {time:new Date().toISOString(), request: (expired ? 'ЗАЯВКА (час знижки минув) · ' : 'ЗАПИТ НА ЗНИЖКУ 10% ('+CONFIG.promo+') · ')+'зв’язок: '+channel});
+  postToForm(p);
 }
 function validate(){
   const name=$('fName').value.trim(), phone=$('fPhone').value.trim(), email=$('fEmail').value.trim();
@@ -361,7 +392,7 @@ function showResult(){
   const url = new URL(CONFIG.siteUrl);
   url.searchParams.set('utm_source','english_test'); url.searchParams.set('utm_medium','quiz'); url.searchParams.set('utm_campaign','discount10');
   url.searchParams.set('promo', CONFIG.promo); url.searchParams.set('level', R.level);
-  $('ctaBtn').href = url.toString();
+  $('siteLink').href = url.toString();
   S.offerEnd = Date.now() + CONFIG.offerMinutes*60000;
   S.offerId = setInterval(offerTick, 500); offerTick();
   show('result');
@@ -372,12 +403,22 @@ function offerTick(){
   if (left <= 0){
     clearInterval(S.offerId);
     $('offerCd').textContent = '00:00';
-    $('ctaBtn').textContent = 'Перейти на сайт школи';
-    $('offerNote').textContent = 'Час дії знижки минув. Зверніться до адміністратора — підкажемо актуальні умови.';
+    $('ctaBtn').textContent = 'Залишити заявку — зв’яжемося з актуальними умовами';
+    $('offerNote').textContent = 'Час дії знижки минув, але ми зв’яжемося з вами й підкажемо актуальні умови.';
   }
 }
 
 /* ===== ПОДІЇ ===== */
+$('ctaBtn').onclick = () => {
+  const c = document.querySelector('input[name=chan]:checked'); const ch = c ? c.value : 'Дзвінок';
+  const expired = Date.now() >= S.offerEnd;
+  sendDiscountRequest(ch);
+  clearInterval(S.offerId);
+  $('offerAsk').hidden = true; $('offerDone').hidden = false;
+  $('offerDoneTxt').textContent = expired
+    ? 'Адміністратор зв’яжеться з вами ('+ch+') протягом робочого дня й підкаже актуальні умови.'
+    : 'Адміністратор зв’яжеться з вами ('+ch+') протягом робочого дня. Знижка 10% закріплена за вами — промокод '+CONFIG.promo+'.';
+};
 $('startBtn').onclick = start;
 $('nextBtn').onclick = () => advance(false);
 $('skipBtn').onclick = () => advance(true);
