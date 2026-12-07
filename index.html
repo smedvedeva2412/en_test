@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест на рівень англійської — Чкаловські</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--bg:#faf7f2;--card:#fff;--line:#e6e0d4;--accent:#b8730f;--accent-bg:#fbefd9;--navy:#14213d;--ok:#1f8a5b;--ok-bg:#e4f4ec;--bad:#c0392b;--bad-bg:#fbe9e6;--r:16px}
+@media (prefers-color-scheme:dark){:root{--ink:#f1ede4;--muted:#a9b0c0;--bg:#10162a;--card:#1a2240;--line:#2b3558;--accent:#f0b250;--accent-bg:#3a2d12;--navy:#0b1020;--ok:#5fd0a0;--ok-bg:#123327;--bad:#ff8a7a;--bad-bg:#3d1b18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:19px}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 0 14px;font-weight:800;letter-spacing:.02em}
+.brand i{font-style:normal;background:var(--navy);color:#fff;border-radius:8px;padding:3px 9px;font-size:13px}
+.brand small{color:var(--muted);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 18px;font:800 16px Manrope,sans-serif;background:var(--navy);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{background:var(--accent);color:#10162a}}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.gold{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.gold{color:#10162a}}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font:600 14px Manrope,sans-serif;cursor:pointer;padding:10px;display:block;margin:6px auto 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.facts div{background:var(--accent-bg);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.3}
+.facts b{display:block;font-size:20px;color:var(--accent)}
+ul.tick{padding-left:0;list-style:none;margin:12px 0 18px}
+ul.tick li{padding-left:26px;position:relative;margin:6px 0}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:8px}
+.timer{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .25s}
+.passage{background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.q{font-size:19px;font-weight:800;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;font:600 16px Manrope,sans-serif;cursor:pointer}
+.opt.sel{border-color:var(--accent);background:var(--accent-bg)}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font:16px Manrope,sans-serif;background:var(--card);color:var(--ink)}
+input:focus{outline:none;border-color:var(--accent)}
+.err{color:var(--bad);font-size:13px;margin-top:4px;min-height:1em}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:14px 0}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.lvl{text-align:center;padding:24px 16px;background:var(--navy);color:#fff;border-radius:var(--r);margin-bottom:14px}
+.lvl .big{font:700 64px/1 'Playfair Display',serif;color:#f0b250}
+.lvl .nm{font-weight:800;margin-top:4px}
+.lvl p{margin:10px 0 0;color:#d6dbe8;font-size:15px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.row .lab{width:96px;flex:none;font-weight:600}
+.row .trk{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .trk i{display:block;height:100%;background:var(--accent)}
+.row .val{width:44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mist{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.mist summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;list-style:none}
+.mist summary::-webkit-details-marker{display:none}
+.mist summary span{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.mist .in{padding:0 14px 14px;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.offer{border:2px solid var(--accent);background:var(--accent-bg);border-radius:var(--r);padding:20px;text-align:center;margin:18px 0}
+.offer .pct{font:700 54px/1 'Playfair Display',serif;color:var(--accent)}
+.offer .cd{font:800 26px Manrope,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0}
+.code{display:inline-block;border:2px dashed var(--accent);border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:.1em;margin:6px 0 12px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script id="wix-site-script" src="https://www.wixapis.com/headless-business-setup/v1/headless-business/site-script.js" data-client-id="3d8332d7-22d2-42d6-a5fb-e71bb6a209a9" async data-fallback-src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" onerror="const fallback = document.createElement('script'); fallback.id = this.id; fallback.dataset.clientId = this.dataset.clientId; fallback.async = true; fallback.src = this.dataset.fallbackSrc; this.replaceWith(fallback)"></script></head>
+<body>
+<div class="wrap">
+  <div class="brand"><i>ЧК</i> Чкаловські <small>курси іноземних мов · з 1925 року</small></div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="card">
+      <h1>Дізнайся свій рівень англійської</h1>
+      <p class="muted">Безкоштовний тест від школи, яка вчить англійської вже майже 100 років.</p>
+      <div class="facts"><div><b>30</b>питань</div><div><b>~25</b>хвилин</div><div><b>A1–C1</b>шкала рівнів</div></div>
+      <ul class="tick">
+        <li>Рівень за міжнародною шкалою CEFR</li>
+        <li>Розбір кожної помилки з поясненням правила</li>
+        <li>Які теми підтягнути в першу чергу</li>
+      </ul>
+      <button class="btn" id="startBtn">Почати тест</button>
+      <p class="note">Не підглядайте в словник і перекладач — так результат буде точнішим. Якщо не знаєте відповіді, натисніть «Не знаю», а не вгадуйте.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="top"><span id="counter"></span><span class="timer" id="timer">30:00</span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="card">
+      <div id="passage" class="passage hidden"></div>
+      <p class="q" id="qtext"></p>
+      <div id="opts"></div>
+      <button class="btn" id="nextBtn" disabled>Далі</button>
+      <button class="link" id="skipBtn">Не знаю</button>
+    </div>
+  </section>
+
+  <!-- LEAD -->
+  <section id="lead" class="hidden">
+    <div class="card">
+      <h2>Тест завершено! 🎉</h2>
+      <p class="muted">Ваш результат і розбір помилок уже готові. Залиште контакти, щоб їх побачити. Після тесту можна записатися на безкоштовну діагностику з викладачем.</p>
+      <form id="leadForm" novalidate>
+        <label class="f" for="fName">Ім’я</label>
+        <input type="text" id="fName" autocomplete="given-name" placeholder="Наприклад, Олена">
+        <div class="err" id="eName"></div>
+        <label class="f" for="fPhone">Телефон</label>
+        <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __">
+        <div class="err" id="ePhone"></div>
+        <label class="f" for="fEmail">E-mail</label>
+        <input type="email" id="fEmail" autocomplete="email" inputmode="email" placeholder="name@example.com">
+        <div class="err" id="eEmail"></div>
+        <label class="consent"><input type="checkbox" id="fConsent"><span>Погоджуюсь на обробку моїх персональних даних для зв’язку зі мною щодо результатів тесту та навчання в «Чкаловських».</span></label>
+        <div class="err" id="eConsent"></div>
+        <button class="btn gold" type="submit">Показати мій результат</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="lvl">
+      <div class="muted" style="color:#d6dbe8" id="rHello"></div>
+      <div class="big" id="rLevel"></div>
+      <div class="nm" id="rName"></div>
+      <p id="rDesc"></p>
+      <p><b id="rScore"></b></p>
+    </div>
+
+    <div class="card">
+      <h3>Результат по розділах</h3>
+      <div id="rBands"></div>
+      <h3 style="margin-top:18px">Сильні та слабкі сторони</h3>
+      <div id="rCats"></div>
+      <p id="rWeak" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h3>Розбір помилок</h3>
+      <div id="rMist"></div>
+    </div>
+
+    <div class="offer">
+      <div class="pct">−10%</div>
+      <h3>на перший місяць навчання</h3>
+      <p>Рішення потрібно ухвалити прямо зараз: знижка діє, якщо ви запишетесь протягом</p>
+      <div class="cd" id="offerCd">30:00</div>
+      <div>Промокод: <span class="code" id="promoCode"></span></div>
+      <a class="btn gold" id="ctaBtn" href="#" target="_blank" rel="noopener">Записатися на навчання зі знижкою 10%</a>
+      <p class="note" id="offerNote">Під час запису назвіть промокод і своє прізвище — знижку 10% застосуємо вручну. Рівень групи підберемо за результатом тесту.</p>
+    </div>
+    <p class="note">Тест орієнтовний. Точний рівень визначає викладач на безкоштовній діагностиці — запишіться на неї за кнопкою вище.</p>
+  </section>
+</div>
+
+<script>
+/* ===== НАЛАШТУВАННЯ ===== */
+const CONFIG = {
+  siteUrl: 'https://www.chkalov-school.odessa.ua/',
+  promo: 'CHK10',
+  totalMinutes: 30,        // ліміт часу на тест
+  offerMinutes: 30,        // скільки діє знижка після показу результату
+  // Збір заявок у Google Форму (див. інструкцію). Поки action порожній — заявки зберігаються лише в браузері.
+  form: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLScdYvqRwDQd7WfE4UK0Lf4UtRKPJZbPmNJaiVzzUsQEU1EUEA/formResponse',            // https://docs.google.com/forms/d/e/ФОРМА_ID/formResponse
+    fields: { name:'entry.1174766065', phone:'entry.195159076', email:'entry.769154143', level:'entry.79632215', weak:'entry.1152957280', score:'entry.1979089984', errors:'entry.1419649316', utm:'entry.83005196', time:'entry.439212869' } // entry.XXXXXXXXX
+  }
+};
+
+/* ===== ПИТАННЯ (перша відповідь у списку — правильна, порядок перемішується) ===== */
+const READ = "Anna works as a nurse in a small hospital. She usually starts at 7 a.m., but last week she had to start at 5 because her colleague was ill. Anna doesn't mind early mornings, but she hates working at weekends. On Sundays she likes to go to the sea with her dog, Bobby, if the weather is good. Next month she is going to move to a new flat closer to the hospital, so she won't need to take two buses every day.";
+const Q = [
+ {l:'A1',c:'Граматика',t:'Дієслово to be',q:'She ___ a teacher.',o:['is','am','are','be'],w:'З he / she / it вживаємо is: She is a teacher.'},
+ {l:'A1',c:'Граматика',t:'Present Simple',q:'I ___ coffee every morning.',o:['drink','drinks','am drink','drinking'],w:'Для регулярних дій з I / you / we / they беремо основну форму дієслова без -s.'},
+ {l:'A1',c:'Граматика',t:'Артиклі',q:'He has ___ umbrella.',o:['an','a','the','—'],w:'Перед словом, що починається з голосного звуку, ставимо an.'},
+ {l:'A1',c:'Лексика',t:'Базова лексика',q:'The opposite of “hot” is ___.',o:['cold','high','slow','small'],w:'hot (гарячий) — cold (холодний): антоніми.'},
+ {l:'A2',c:'Граматика',t:'Past Simple',q:'Yesterday we ___ to the cinema.',o:['went','go','goes','gone'],w:'Yesterday — минулий час. Дієслово go неправильне: go → went.'},
+ {l:'A2',c:'Граматика',t:'Present Continuous',q:'Look! It ___ now.',o:['is raining','rains','rain','rained'],w:'Дія відбувається просто зараз (Look!, now) — Present Continuous: is + дієслово з -ing.'},
+ {l:'A2',c:'Граматика',t:'Ступені порівняння',q:'My sister is ___ than me.',o:['taller','tall','more tall','the tallest'],w:'Короткі прикметники утворюють порівняльний ступінь із -er: tall → taller; після than перевагу має саме ця форма.'},
+ {l:'A2',c:'Граматика',t:'Прийменники часу',q:'The meeting is ___ Monday ___ 10 o’clock.',o:['on … at','in … at','at … on','on … in'],w:'З днями тижня — on, з точним часом — at: on Monday at 10 o’clock.'},
+ {l:'A2',c:'Граматика',t:'Модальні дієслова',q:'You ___ park here. It’s forbidden.',o:['mustn’t','don’t have to','aren’t','won’t'],w:'mustn’t — заборона. Don’t have to означає «не обов’язково», це інше значення.'},
+ {l:'A2',c:'Граматика',t:'Лічильні та нелічильні',q:'How ___ water do you drink a day?',o:['much','many','few','a lot'],w:'Water — нелічильний іменник, тому питаємо How much, а не How many.'},
+ {l:'B1',c:'Граматика',t:'Present Perfect',q:'I ___ in Odesa since 2015.',o:['have lived','live','lived','am living'],w:'Since 2015 — дія почалася в минулому і триває досі: Present Perfect (have lived).'},
+ {l:'B1',c:'Граматика',t:'Умовні речення (1-й тип)',q:'If it rains tomorrow, we ___ at home.',o:['will stay','would stay','stayed','stay'],w:'Реальна умова в майбутньому: If + Present Simple, … will + дієслово.'},
+ {l:'B1',c:'Граматика',t:'Пасивний стан',q:'This bridge ___ in 1950.',o:['was built','built','is built','has built'],w:'Міст не будував сам, його збудували — пасив у минулому: was built.'},
+ {l:'B1',c:'Граматика',t:'Непряме питання',q:'She asked me ___ I liked the film.',o:['if','that','what','do'],w:'У непрямому питанні без питального слова вживаємо if або whether: She asked me if I liked the film.'},
+ {l:'B1',c:'Читання',t:'Читання: деталі',p:READ,q:'Why did Anna start work at 5 a.m. last week?',o:['Because her colleague was ill.','Because she likes early mornings.','Because the hospital was closed.','Because she moved to a new flat.'],w:'У тексті: «…she had to start at 5 because her colleague was ill».'},
+ {l:'B1',c:'Читання',t:'Читання: деталі',p:READ,q:'What does Anna dislike?',o:['Working at weekends','Early mornings','Going to the sea','Her colleagues'],w:'У тексті: «Anna doesn’t mind early mornings, but she hates working at weekends».'},
+ {l:'B1',c:'Читання',t:'Читання: причини',p:READ,q:'Why is Anna going to move?',o:['She wants to live closer to the hospital.','She wants a bigger flat.','Her dog needs a garden.','Her colleague is moving too.'],w:'У тексті: «…a new flat closer to the hospital, so she won’t need to take two buses».'},
+ {l:'B1',c:'Граматика',t:'Герундій',q:'I’m not used to ___ up early.',o:['getting','get','got','gets'],w:'Після be used to (бути звиклим до) йде герундій: getting.'},
+ {l:'B2',c:'Граматика',t:'Умовні речення (2-й тип)',q:'If I ___ more time, I would learn Italian.',o:['had','have','would have','will have'],w:'Нереальна умова в теперішньому: If + Past Simple, … would + дієслово.'},
+ {l:'B2',c:'Граматика',t:'Future Perfect',q:'By this time next year, she ___ her degree.',o:['will have finished','will finish','finishes','is finishing'],w:'By + момент у майбутньому означає «до того часу вже завершить»: will have + дієприкметник.'},
+ {l:'B2',c:'Граматика',t:'Конструкція I wish',q:'I wish I ___ speak French.',o:['could','can','would','will'],w:'Після wish про теперішнє вживаємо минулу форму: I wish I could… (шкодую, що не вмію).'},
+ {l:'B2',c:'Граматика',t:'Герундій чи інфінітив',q:'He suggested ___ the meeting until Friday.',o:['postponing','to postpone','postpone','postponed'],w:'Після suggest вживаємо герундій: suggested postponing.'},
+ {l:'B2',c:'Граматика',t:'Означальні підрядні',q:'She’s the woman ___ car was stolen.',o:['whose','who','which','that'],w:'Whose виражає належність: «жінка, чиє авто вкрали».'},
+ {l:'B2',c:'Лексика',t:'Фразові дієслова',q:'We’ve run ___ of milk. Could you buy some?',o:['out','off','over','down'],w:'run out of — «закінчитися, вичерпатися»: We’ve run out of milk.'},
+ {l:'B2',c:'Лексика',t:'Сталі сполучення',q:'Please ___ attention to the instructions.',o:['pay','make','do','have'],w:'Стале сполучення: pay attention (звертати увагу).'},
+ {l:'B2',c:'Лексика',t:'Прикметники на -ed / -ing',q:'The lecture was so ___ that half the audience fell asleep.',o:['boring','bored','bore','boredom'],w:'-ing описує те, що викликає почуття (нудна лекція); -ed — того, хто його відчуває (нудьгуючий слухач).'},
+ {l:'C1',c:'Граматика',t:'Умовні речення (3-й тип, інверсія)',q:'Had I known about the delay, I ___ earlier.',o:['would have left','would leave','left','had left'],w:'Had I known = If I had known (3-й тип). У головній частині: would have + дієприкметник.'},
+ {l:'C1',c:'Граматика',t:'Інверсія',q:'Not only ___ late, but he also forgot the documents.',o:['was he','he was','did he be','is he'],w:'Після Not only на початку речення порядок слів змінюється, як у питанні: Not only was he late…'},
+ {l:'C1',c:'Лексика',t:'Сталі сполучення',q:'She finally managed to ___ the deadline.',o:['meet','catch','hold','reach'],w:'Стале сполучення: meet a deadline (вкластися в строк).'},
+ {l:'C1',c:'Граматика',t:'Would rather',q:'I’d rather you ___ smoke here.',o:['didn’t','don’t','won’t','not'],w:'Коли просимо іншу особу, після I’d rather вживаємо Past Simple: I’d rather you didn’t.'}
+];
+const BANDS = ['A1','A2','B1','B2','C1'];
+const LEVELS = {
+  'Pre-A1':{n:'Початківець',d:'Ви на початку шляху. Це найкращий момент почати з правильної бази — так швидко з’явиться впевненість.'},
+  'A1':{n:'Beginner',d:'Ви розумієте прості фрази й можете розповісти про себе. Час закріпити базову граматику й набрати словниковий запас.'},
+  'A2':{n:'Elementary',d:'Ви справляєтеся з типовими життєвими ситуаціями. Далі — впевнені розмови й складніші часи.'},
+  'B1':{n:'Intermediate',d:'Ви можете спілкуватися в подорожі й на роботі. Наступний крок — вільніше мовлення й складніша граматика.'},
+  'B2':{n:'Upper-Intermediate',d:'Ви впевнено говорите на знайомі й професійні теми. Далі — точність, нюанси й стиль.'},
+  'C1':{n:'Advanced',d:'Ви володієте мовою вільно й гнучко. Можна шліфувати тонкощі, готуватися до міжнародних іспитів.'}
+};
+
+/* ===== СТАН ===== */
+const $ = id => document.getElementById(id);
+const N = Q.length;
+let S = {i:0, ans:[], order:[], deadline:0, timerId:null, selected:null, R:null, lead:null, offerEnd:0, offerId:null, done:false};
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const show = id => { ['intro','quiz','lead','result'].forEach(s => $(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); };
+const mmss = ms => { const s=Math.max(0,Math.round(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+
+/* ===== ТЕСТ ===== */
+function start(){
+  S.order = Q.map(q => shuffle(q.o.map((_,i)=>i)));
+  S.ans = new Array(N).fill(undefined);
+  S.i = 0; S.done = false;
+  S.deadline = Date.now() + CONFIG.totalMinutes*60000;
+  S.timerId = setInterval(tick, 500); tick();
+  show('quiz'); renderQ();
+}
+function tick(){
+  const left = S.deadline - Date.now();
+  $('timer').textContent = mmss(left);
+  $('timer').classList.toggle('low', left < 5*60000);
+  if (left <= 0) finishQuiz();
+}
+function renderQ(){
+  const q = Q[S.i];
+  S.selected = null;
+  $('counter').textContent = 'Питання '+(S.i+1)+' з '+N;
+  $('prog').style.width = (S.i/N*100)+'%';
+  const p = $('passage');
+  if (q.p){ p.textContent = q.p; p.classList.remove('hidden'); } else p.classList.add('hidden');
+  $('qtext').textContent = q.q;
+  const box = $('opts'); box.textContent = '';
+  S.order[S.i].forEach(idx => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='opt'; b.textContent=q.o[idx];
+    b.onclick = () => { S.selected = idx; [...box.children].forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); $('nextBtn').disabled=false; };
+    box.appendChild(b);
+  });
+  $('nextBtn').disabled = true;
+  $('nextBtn').textContent = S.i===N-1 ? 'Завершити тест' : 'Далі';
+}
+function advance(skip){
+  S.ans[S.i] = skip ? null : S.selected;
+  S.i++;
+  if (S.i>=N) finishQuiz(); else renderQ();
+}
+function finishQuiz(){
+  if (S.done) return; S.done = true;
+  clearInterval(S.timerId);
+  S.R = compute();
+  show('lead');
+}
+
+/* ===== ПІДРАХУНОК ===== */
+function compute(){
+  const bands = {}, cats = {}, mistakes = [];
+  BANDS.forEach(b => bands[b]={ok:0,n:0});
+  let total = 0;
+  Q.forEach((q,i) => {
+    const a = S.ans[i];
+    const ok = a===0;
+    bands[q.l].n++; if (ok) bands[q.l].ok++;
+    cats[q.c] = cats[q.c] || {ok:0,n:0}; cats[q.c].n++; if (ok) cats[q.c].ok++;
+    if (ok) total++; else mistakes.push({i, q, chosen: (a===undefined||a===null) ? null : q.o[a]});
+  });
+  let lvl = null;
+  for (const b of BANDS){ if (bands[b].ok/bands[b].n >= 0.6) lvl = b; else break; }
+  if (total <= 3) lvl = null;
+  let plus = null;
+  if (lvl !== 'C1'){
+    const nxt = BANDS[lvl ? BANDS.indexOf(lvl)+1 : 0];
+    if (lvl && bands[nxt].ok/bands[nxt].n >= 0.4) plus = nxt;
+  }
+  const level = lvl || 'Pre-A1';
+  const topicsBad = {};
+  mistakes.forEach(m => topicsBad[m.q.t.replace(/^Читання: .*/,'Читання')] = (topicsBad[m.q.t.replace(/^Читання: .*/,'Читання')]||0)+1);
+  const weak = Object.entries(topicsBad).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  return {total, bands, cats, mistakes, level, plus, weak};
+}
+
+/* ===== ЗАЯВКА ===== */
+function utmString(){ try { return location.search.replace(/^\?/,''); } catch(e){ return ''; } }
+function sendLead(lead){
+  const R = S.R;
+  const errs = R.mistakes.map(m => (m.i+1)+'. '+m.q.t+': '+(m.chosen||'—')+' → '+m.q.o[0]).join(' | ');
+  const payload = {name:lead.name, phone:lead.phone, email:lead.email, level:R.level+(R.plus?' (+'+R.plus+')':''), score:R.total+'/'+N, weak:R.weak.join(', '), errors:errs, utm:utmString(), time:new Date().toISOString()};
+  try { const k='chk_leads'; const arr=JSON.parse(localStorage.getItem(k)||'[]'); arr.push(payload); localStorage.setItem(k, JSON.stringify(arr)); } catch(e){}
+  const f = CONFIG.form;
+  if (!f.action) return;
+  const body = new URLSearchParams();
+  Object.keys(f.fields).forEach(k => { if (f.fields[k]) body.append(f.fields[k], payload[k]); });
+  try { fetch(f.action, {method:'POST', mode:'no-cors', body}).catch(()=>{}); } catch(e){}
+}
+function validate(){
+  const name=$('fName').value.trim(), phone=$('fPhone').value.trim(), email=$('fEmail').value.trim();
+  const digits = phone.replace(/\D/g,'');
+  let ok = true;
+  const set = (id,msg) => { $(id).textContent = msg; if (msg) ok=false; };
+  set('eName', name.length<2 ? 'Вкажіть ім’я' : '');
+  set('ePhone', (digits.length<10 || digits.length>15 || !/^[+\d][\d\s()\-+]*$/.test(phone)) ? 'Введіть коректний номер телефону' : '');
+  set('eEmail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Введіть коректний e-mail');
+  set('eConsent', $('fConsent').checked ? '' : 'Потрібна ваша згода');
+  return ok ? {name, phone, email} : null;
+}
+
+/* ===== РЕЗУЛЬТАТ ===== */
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+function barRow(label, ok, n){
+  const pct = Math.round(ok/n*100);
+  const r = el('div','row'); r.appendChild(el('span','lab',label));
+  const t = el('span','trk'); const i = el('i'); i.style.width = pct+'%'; t.appendChild(i); r.appendChild(t);
+  r.appendChild(el('span','val', ok+'/'+n)); return r;
+}
+function showResult(){
+  const R = S.R, L = LEVELS[R.level];
+  $('rHello').textContent = S.lead.name+', ваш рівень англійської:';
+  $('rLevel').textContent = R.level;
+  $('rName').textContent = L.n + (R.plus ? ' · з елементами '+R.plus : '');
+  $('rDesc').textContent = L.d;
+  $('rScore').textContent = 'Правильних відповідей: '+R.total+' з '+N;
+  const bb = $('rBands'); bb.textContent='';
+  BANDS.forEach(b => bb.appendChild(barRow('Рівень '+b, R.bands[b].ok, R.bands[b].n)));
+  const cc = $('rCats'); cc.textContent='';
+  Object.keys(R.cats).forEach(c => cc.appendChild(barRow(c, R.cats[c].ok, R.cats[c].n)));
+  $('rWeak').textContent = R.weak.length ? 'Що підтягнути в першу чергу: '+R.weak.join(', ')+'.' : 'Помилок немає — чудовий результат!';
+  const mm = $('rMist'); mm.textContent='';
+  if (!R.mistakes.length) mm.appendChild(el('p','muted','Ви відповіли правильно на всі питання.'));
+  R.mistakes.forEach(m => {
+    const d = el('details','mist'); const s = el('summary','', (m.i+1)+'. '+m.q.t);
+    s.appendChild(el('span','', m.q.q));
+    d.appendChild(s);
+    const inn = el('div','in');
+    const a = el('p'); a.appendChild(el('span','tag bad','Ваша відповідь')); a.appendChild(document.createTextNode(m.chosen || 'пропущено / не знаю')); inn.appendChild(a);
+    const b = el('p'); b.appendChild(el('span','tag ok','Правильно')); b.appendChild(document.createTextNode(m.q.o[0])); inn.appendChild(b);
+    inn.appendChild(el('p','muted', m.q.w));
+    d.appendChild(inn); mm.appendChild(d);
+  });
+  $('promoCode').textContent = CONFIG.promo;
+  const url = new URL(CONFIG.siteUrl);
+  url.searchParams.set('utm_source','english_test'); url.searchParams.set('utm_medium','quiz'); url.searchParams.set('utm_campaign','discount10');
+  url.searchParams.set('promo', CONFIG.promo); url.searchParams.set('level', R.level);
+  $('ctaBtn').href = url.toString();
+  S.offerEnd = Date.now() + CONFIG.offerMinutes*60000;
+  S.offerId = setInterval(offerTick, 500); offerTick();
+  show('result');
+}
+function offerTick(){
+  const left = S.offerEnd - Date.now();
+  $('offerCd').textContent = mmss(left);
+  if (left <= 0){
+    clearInterval(S.offerId);
+    $('offerCd').textContent = '00:00';
+    $('ctaBtn').textContent = 'Перейти на сайт школи';
+    $('offerNote').textContent = 'Час дії знижки минув. Зверніться до адміністратора — підкажемо актуальні умови.';
+  }
+}
+
+/* ===== ПОДІЇ ===== */
+$('startBtn').onclick = start;
+$('nextBtn').onclick = () => advance(false);
+$('skipBtn').onclick = () => advance(true);
+$('leadForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const lead = validate(); if (!lead) return;
+  S.lead = lead; sendLead(lead); showResult();
+});
+</script>
+</body>
+</html>
